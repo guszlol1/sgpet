@@ -81,6 +81,8 @@ Registro de vendas (PDV) com baixa automática de estoque e relatório de vendas
 
 ## Semana Final
 
+**Sistema publicado (01/12/2026):** [sgpet.vercel.app](https://sgpet.vercel.app) (front-end na Vercel) e `https://sgpet-api.onrender.com` (API no Render, ligada ao Supabase do grupo). Detalhes em [docs/deploy.md](docs/deploy.md#ambiente-publicado).
+
 - [Publicação no Render e na Vercel](docs/deploy.md) (`render.yaml` na raiz).
 - [Manual de uso](docs/manual-de-uso.md) para gerente e atendente.
 - Plano B da apresentação: `npm run demo` no back-end sobe a API com dados em memória, sem Supabase (logins `gerente@sgpet.test` / `atendente@sgpet.test`, qualquer senha).
