@@ -1,0 +1,31 @@
+# Blueprint do Render para a API do SGPet (EAP 5.1).
+# No Render: New > Blueprint > selecione este repositório. Os valores marcados
+# com `sync: false` são pedidos na criação e ficam só no painel do Render.
+# Passo a passo completo em docs/deploy.md.
+services:
+  - type: web
+    name: sgpet-api
+    runtime: node
+    plan: free
+    # Mesma região do Supabase do grupo (us-west-2), para reduzir a latência.
+    region: oregon
+    rootDir: backend
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SUPABASE_URL
+        sync: false
+      # sb_publishable_... (Project Settings > API Keys)
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      # sb_secret_... — chave secreta, nunca no GitHub nem no front-end
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # URL do front-end na Vercel, sem barra no final (ex.: https://sgpet.vercel.app)
+      - key: CORS_ORIGIN
+        sync: false
