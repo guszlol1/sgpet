@@ -83,6 +83,8 @@ O histórico de saídas do estoque são os próprios `itens_venda` (a Sprint 2 s
 
 ### Aplicar no Supabase
 
+> **Atualização (01/12/2026):** as migrações das Sprints 2 e 3 foram aplicadas no projeto remoto do grupo (`npx supabase db push --remote`); `migration list --remote` mostra as quatro migrações sincronizadas.
+
 A migração foi testada localmente (PGlite) e **não foi aplicada ao projeto remoto**. Se a da Sprint 2 ainda não foi aplicada, ela sobe junto (as duas estão pendentes). Na raiz do repositório, com o projeto do grupo já vinculado:
 
 ~~~sh

@@ -64,6 +64,8 @@ Erros seguem o padrão existente: erro e detalhes por campo, com 400, 401, 403 o
 Arquivo novo: supabase/migrations/20261113231552_sprint2_estoque_clientes_pets.sql.
 Ele adiciona produtos.saldo, entradas_estoque, clientes, pets e duas funções transacionais. As migrações antigas e o seed anterior não foram renomeados nem reaplicados. Os produtos existentes recebem saldo zero; não é inventado um saldo a partir do estoque mínimo.
 
+> **Atualização (01/12/2026):** migração aplicada no projeto remoto do grupo junto com a da Sprint 3, via `npx supabase db push --remote`.
+
 A migração foi testada localmente e **não foi aplicada ao Supabase remoto nesta entrega**. Antes de executar, o responsável deve atualizar o código, conferir o projeto vinculado e revisar as migrações pendentes. Com a CLI v3, na raiz do repositório:
 
 ~~~sh

@@ -73,8 +73,21 @@ Consulte [como executar os testes e o que foi validado](docs/sprint1-validacao.m
 
 ## Sprint 2
 
-Estoque e cadastro de clientes/pets implementados. Consulte [funcionalidades, endpoints, migração e roteiro de validação](docs/sprint2.md). A migração precisa ser aplicada pelo responsável pelo Supabase antes de usar as novas telas no ambiente real.
+Estoque e cadastro de clientes/pets implementados. Consulte [funcionalidades, endpoints, migração e roteiro de validação](docs/sprint2.md). A migração já foi aplicada no Supabase do grupo (ver [Ambiente Supabase](#ambiente-supabase)).
 
 ## Sprint 3
 
 Registro de vendas (PDV) com baixa automática de estoque e relatório de vendas por período. Consulte [regras, endpoints, migração e verificação](docs/sprint3.md) e o [roteiro de testes do fluxo completo](docs/roteiro-testes-fluxo-completo.md) para a Semana Final.
+
+## Ambiente Supabase
+
+Projeto do grupo: `sgpet` (ref `edmsthhofkddhnvkqnfh`, região us-west-2).
+
+Em 01/12/2026:
+
+- As quatro migrações de `supabase/migrations` estão aplicadas (Sprints 1, 2 e 3), conferido com `npx supabase migration list --remote`.
+- Os usuários de teste `gerente@sgpet.test` e `atendente@sgpet.test` foram criados com `npm run criar-usuarios`. As senhas não ficam no repositório: peça a quem administra o Supabase.
+- A API local conectada ao projeto passou na conferência de login (gerente, atendente e senha errada), produtos, estoque, clientes, catálogo do PDV, relatório e bloqueios por perfil (401/403). O front-end local também foi testado com login real.
+- Ainda não foram registradas vendas reais pelo fluxo completo.
+
+Chaves: o back-end aceita as chaves novas do Supabase (`sb_publishable_...` em `SUPABASE_ANON_KEY` e `sb_secret_...` em `SUPABASE_SERVICE_ROLE_KEY`), em **Project Settings > API Keys**. As chaves legadas serão desativadas pelo Supabase em 2027. Elas vão só no `backend/.env` de cada um e nas variáveis de ambiente do Render, nunca no GitHub.
