@@ -10,8 +10,13 @@ const { criarVendasRepositoryMemoria } = require('../../src/modules/vendas/venda
 const PRODUTO_ID = '11111111-1111-4111-8111-111111111111';
 const GERENTE_ID = '22222222-2222-4222-8222-222222222222';
 const ATENDENTE_ID = '33333333-3333-4333-8333-333333333333';
-// `senhaValida` permite que o modo de demonstração (npm run demo) aceite qualquer senha.
-function criarCenario({ agora, senhaValida = (senha) => senha === 'senha-teste' } = {}) {
+// `senhaValida` e `corsOrigens` permitem que o modo de demonstração (npm run demo)
+// aceite qualquer senha e qualquer porta local do front-end.
+function criarCenario({
+  agora,
+  senhaValida = (senha) => senha === 'senha-teste',
+  corsOrigens = ['http://localhost:5173', 'http://127.0.0.1:5173'],
+} = {}) {
   let sequencia = 100;
   const novoId = () => '00000000-0000-4000-8000-' + String(++sequencia).padStart(12, '0');
   const produtos = new Map([
@@ -148,7 +153,7 @@ function criarCenario({ agora, senhaValida = (senha) => senha === 'senha-teste' 
     clientesService: criarClientesService(clientesRepo),
     vendasService: criarVendasService(vendasRepo),
     relatoriosService: criarRelatoriosService(vendasRepo),
-    corsOrigens: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    corsOrigens,
   });
   return { app, produtos, clientes, pets, entradas, usuarios, vendas: vendasRepo.vendas };
 }

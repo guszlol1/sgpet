@@ -69,11 +69,13 @@ Se tudo passar, siga para o [roteiro do fluxo completo](roteiro-testes-fluxo-com
 | "Não foi possível conectar ao servidor" no login | `VITE_API_URL` errada ou API dormindo | Conferir a variável na Vercel e abrir `/health` do Render |
 | Erro de CORS no console do navegador | `CORS_ORIGIN` sem a URL exata da Vercel (ou com `/` no final) | Ajustar no Render (passo 3) |
 | Deploy do Render falha com "Variáveis de ambiente ausentes" | Faltou alguma `SUPABASE_*` | Preencher em **Environment** |
-| Login responde 403 "Usuário sem perfil" | Usuário criado no painel, sem perfil | Criar com `npm run criar-usuarios` |
+| Gerente entra, mas não vê Estoque nem Relatórios | Usuário criado pelo painel do Supabase, sem `app_metadata.papel`: o gatilho do banco cria o perfil como atendente | No Supabase, **Table Editor > perfis**: mudar o `papel` desse usuário para `gerente`. Para os próximos, usar `npm run criar-usuarios` |
+| Login responde 403 "Usuário sem perfil" | A linha do usuário foi apagada da tabela `perfis` | No **Table Editor > perfis**, inserir a linha com o `id` do usuário (em Authentication > Users), `nome` e `papel`. O `npm run criar-usuarios` pula usuários que já existem |
 | 404 ao recarregar uma tela | Root Directory da Vercel não é `frontend` | Ajustar e fazer Redeploy |
 
 ## No dia da apresentação
 
+- **Não faça merge na `main` no dia da apresentação.** O `render.yaml` publica automaticamente cada merge, e o Render reinicia a API durante o novo deploy. Congele a versão antes (ex.: tag `v1.0`).
 - O plano free do Render **dorme após 15 minutos sem uso** e leva cerca de 1 minuto para acordar. Abra `https://<sua-api>.onrender.com/health` **uns 5 minutos antes** de apresentar e deixe uma aba do sistema aberta.
 - **Plano B** (Render, Vercel ou Supabase fora do ar): rode tudo no notebook com os dados em memória, sem depender de internet para a API:
 
@@ -84,4 +86,4 @@ Se tudo passar, siga para o [roteiro do fluxo completo](roteiro-testes-fluxo-com
   cd frontend && npm ci && npm run dev
   ~~~
 
-  Abra `http://localhost:5173` e entre com `gerente@sgpet.test` ou `atendente@sgpet.test` e **qualquer senha**. A demonstração já vem com os 10 produtos do seed, 2 clientes com pets e 5 vendas nos últimos dias.
+  Abra o endereço que o Vite mostrar (normalmente `http://localhost:5173`; se a porta estiver ocupada, ele usa a 5174, e a demo aceita qualquer porta local) e entre com `gerente@sgpet.test` ou `atendente@sgpet.test` e **qualquer senha**. A demonstração já vem com os 10 produtos do seed, 2 clientes com pets e 5 vendas nos últimos dias do mês atual. A API da demo só aceita conexões do próprio notebook, porque o login aceita qualquer senha.
