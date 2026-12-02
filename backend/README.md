@@ -29,6 +29,7 @@ npm run dev            # http://localhost:3333
 |---|---|
 | `npm run dev` | Sobe a API e reinicia a cada alteração |
 | `npm start` | Sobe a API (usado no Render) |
+| `npm run demo` | Sobe a API com dados em memória, sem Supabase (plano B da apresentação; qualquer senha) |
 | `npm test` | Roda os testes unitários e de contrato HTTP, sem acessar o Supabase real |
 | `npm run test:unit` | Roda somente os testes unitários |
 | `npm run test:integration` | Roda os testes HTTP com persistência em memória |

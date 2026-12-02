@@ -79,6 +79,12 @@ Estoque e cadastro de clientes/pets implementados. Consulte [funcionalidades, en
 
 Registro de vendas (PDV) com baixa automática de estoque e relatório de vendas por período. Consulte [regras, endpoints, migração e verificação](docs/sprint3.md) e o [roteiro de testes do fluxo completo](docs/roteiro-testes-fluxo-completo.md) para a Semana Final.
 
+## Semana Final
+
+- [Publicação no Render e na Vercel](docs/deploy.md) (`render.yaml` na raiz).
+- [Manual de uso](docs/manual-de-uso.md) para gerente e atendente.
+- Plano B da apresentação: `npm run demo` no back-end sobe a API com dados em memória, sem Supabase (logins `gerente@sgpet.test` / `atendente@sgpet.test`, qualquer senha).
+
 ## Ambiente Supabase
 
 Projeto do grupo: `sgpet` (ref `edmsthhofkddhnvkqnfh`, região us-west-2).
