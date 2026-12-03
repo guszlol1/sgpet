@@ -183,7 +183,7 @@ Busque por **nome do cliente, telefone, e-mail ou nome do pet**. Clique no clien
 
 Tela do caixa, feita para registrar uma venda **em menos de um minuto**.
 
-![PDV com três produtos no carrinho e Pix selecionado](manual/08-pdv-carrinho.png)
+![PDV com quatro produtos no carrinho e Pix selecionado](manual/08-pdv-carrinho.png)
 
 ### Passo a passo
 
