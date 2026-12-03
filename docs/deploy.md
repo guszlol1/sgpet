@@ -1,5 +1,24 @@
 # Publicação do SGPet (EAP 5.1)
 
+## Ambiente publicado
+
+Publicado em 01/12/2026:
+
+| Parte | Endereço | Como foi publicado |
+| --- | --- | --- |
+| Front-end | https://sgpet.vercel.app | Vercel CLI, a partir da pasta `frontend` (`vercel deploy --prod` com `VITE_API_URL=https://sgpet-api.onrender.com`) |
+| API | https://sgpet-api.onrender.com | Render Blueprint (`render.yaml`) a partir da URL pública do repositório |
+| CORS da API | `https://sgpet.vercel.app,http://localhost:5173` | Variável `CORS_ORIGIN` no Render |
+
+Conferido: `/health` responde ok, as rotas do front-end recarregam sem 404 e o login pela Vercel chega ao Supabase (senha errada → "E-mail ou senha incorretos"). O roteiro do fluxo completo ainda precisa ser executado no ambiente publicado.
+
+**Os deploys não são automáticos:** o Render usa a URL pública do repositório e a Vercel foi publicada pela CLI, então um merge na `main` não muda o que está no ar. Para publicar uma correção:
+
+- API: no Render, serviço `sgpet-api` → **Manual Deploy > Deploy latest commit**;
+- front-end: na pasta `frontend`, `npx vercel deploy --prod --build-env VITE_API_URL=https://sgpet-api.onrender.com` (com login na Vercel).
+
+## Passo a passo
+
 Back-end no **Render**, front-end na **Vercel**, banco e login no **Supabase** (projeto `sgpet`, já com as quatro migrações aplicadas em 01/12/2026). Tempo estimado: 30 a 40 minutos.
 
 A ordem importa: primeiro o back-end (para ter a URL da API), depois o front-end (para ter a URL do site) e por fim o ajuste do CORS no back-end.
