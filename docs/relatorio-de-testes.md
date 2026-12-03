@@ -301,7 +301,7 @@ Executado contra https://sgpet-api.onrender.com e https://sgpet.vercel.app. Nenh
 | O1 | No celular, a tabela do carrinho do PDV rola para o lado dentro do quadro (a página em si não rola) | Baixa | O caixa é usado no computador; ajustar só se houver tempo |
 | O2 | O primeiro acesso do dia pode levar até ~1 minuto (servidor gratuito do Render dormindo) | Baixa | Abrir `/health` 5 minutos antes da apresentação (já no guia de deploy) |
 | O3 | A chave secreta do Supabase e a senha do gerente de teste circularam fora do sistema durante a configuração | Média | Trocar as duas depois da apresentação e atualizar no Render (já registrado no PR #7) |
-| O4 | Os produtos reais do seed estão com **saldo 0** no ambiente publicado (aparecem como "Estoque baixo") | **Alta para a apresentação** | Lançar entradas neles antes de apresentar (observado na execução manual) |
+| O4 | ~~Os produtos reais do seed estavam com saldo 0 no ambiente publicado~~ | ✅ Resolvido | Estoque lançado. Conferido em 03/12 no app publicado (ver seção 7) |
 | O5 | Em Clientes e pets, o cliente aberto volta a ficar recolhido depois de cada cadastro salvo | Baixa | Observado na execução manual; ajuste de usabilidade, se houver tempo |
 | O6 | Na aba em que uma venda foi recusada por falta de saldo, o carrinho continua mostrando o saldo antigo até recarregar | Baixa | Observado na execução manual; a venda é recusada corretamente e nada é baixado |
 
@@ -316,8 +316,21 @@ Executado contra https://sgpet-api.onrender.com e https://sgpet.vercel.app. Nenh
 
 ---
 
-## 7. Conclusão
+## 7. Conferência final no ambiente publicado (03/12/2026, noite)
+
+Depois do lançamento do estoque, o sistema publicado foi conferido logado como gerente, **sem gravar nada**:
+
+| Verificação | Resultado |
+| --- | --- |
+| Estoque dos 10 produtos reais | Todos com saldo e situação **Regular** (nenhum em alerta). Ex.: Ração Premium 15 (mín. 5), Areia Higiênica 36 (mín. 12), Sachê 90 (mín. 30) |
+| Produtos de teste do roteiro (Teste P1, P2, P3) | Removidos: não aparecem mais no Estoque nem no PDV |
+| PDV com produtos reais | Ração Premium pelo código de barras e Areia pela busca de nome entraram com o saldo certo; total **R$ 269,80** correto. Venda **cancelada**; saldos conferidos depois (15 e 36), sem alteração |
+| Relatório de vendas | Abre normalmente. O período padrão (01/12 a hoje) mostra **3 vendas de teste** (R$ 280,80): as duas do roteiro e uma de 2× Antipulgas feita pelo gerente |
+
+**Para a apresentação:** ao mostrar o relatório, usar a data inicial **04/12/2026** para que apareçam só as vendas da demonstração.
+
+## 8. Conclusão
 
 Os **527 testes automatizados passaram**, as regras críticas do PGP (total da venda, baixa de estoque e alerta de estoque mínimo) estão cobertas, e a prova reversa confirmou que os testes detectam erros nessas regras. O ambiente publicado está no ar, seguro contra acesso sem login e com CORS restrito ao site do grupo.
 
-A execução manual no ambiente real confirmou o mesmo resultado. Para fechar os critérios de qualidade do PGP antes da apresentação, faltam: **medir a venda em até 1 minuto com um colega (L2)** e **lançar entradas de estoque nos produtos reais (O4)**.
+A execução manual no ambiente real confirmou o mesmo resultado. Para fechar os critérios de qualidade do PGP antes da apresentação, falta só **medir a venda em até 1 minuto com um colega (L2)**.
