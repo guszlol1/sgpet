@@ -1,0 +1,148 @@
+{
+  "site": "http://localhost:5173",
+  "api": "http://127.0.0.1:3333",
+  "tempoVendaSegundos": 4.429,
+  "executadoEm": "2026-12-03T22:26:10.058Z",
+  "resultados": [
+    {
+      "grupo": "U1. Login, sessão e menu",
+      "id": "U1.1",
+      "nome": "Login vazio mostra \"Informe o e-mail.\" e \"Informe a senha.\"",
+      "ok": true,
+      "ms": 4470
+    },
+    {
+      "grupo": "U1. Login, sessão e menu",
+      "id": "U1.2",
+      "nome": "Gerente entra pelo formulário e vê as 5 telas no menu",
+      "ok": true,
+      "ms": 3850
+    },
+    {
+      "grupo": "U1. Login, sessão e menu",
+      "id": "U1.3",
+      "nome": "Recarregar a página em /vendas mantém a sessão",
+      "ok": true,
+      "ms": 4028
+    },
+    {
+      "grupo": "U2. Produtos",
+      "id": "U2.1",
+      "nome": "Preço \"1,999\" mostra \"Use um valor como 29,90.\" e não salva",
+      "ok": true,
+      "ms": 6075
+    },
+    {
+      "grupo": "U2. Produtos",
+      "id": "U2.2",
+      "nome": "Cadastro válido mostra \"Produto cadastrado.\" e o produto aparece na busca",
+      "ok": true,
+      "ms": 7140
+    },
+    {
+      "grupo": "U3. Estoque",
+      "id": "U3.1",
+      "nome": "Produto novo aparece como \"Estoque baixo\"; entrada de 6 mostra o novo saldo",
+      "ok": true,
+      "ms": 10303
+    },
+    {
+      "grupo": "U3. Estoque",
+      "id": "U3.2",
+      "nome": "Quantidade \"1,5\" é recusada com mensagem",
+      "ok": true,
+      "ms": 1903
+    },
+    {
+      "grupo": "U4. Clientes e pets",
+      "id": "U4.1",
+      "nome": "Cadastra cliente com dois pets e encontra pela busca do nome do pet",
+      "ok": true,
+      "ms": 8256
+    },
+    {
+      "grupo": "U4. Clientes e pets",
+      "id": "U4.2",
+      "nome": "Telefone com 8 dígitos mostra a mensagem do campo",
+      "ok": true,
+      "ms": 3913
+    },
+    {
+      "grupo": "U5. Vendas (PDV)",
+      "id": "U5.1",
+      "nome": "F2 com carrinho vazio pede um produto; sem pagamento, pede a forma de pagamento",
+      "ok": true,
+      "ms": 4196
+    },
+    {
+      "grupo": "U5. Vendas (PDV)",
+      "id": "U5.2",
+      "nome": "Não deixa passar do saldo: botão + trava e digitar 3 mostra \"Estoque insuficiente\"",
+      "ok": true,
+      "ms": 5044
+    },
+    {
+      "grupo": "U5. Vendas (PDV)",
+      "id": "U5.3",
+      "nome": "Venda completa (leitor + busca por nome + Pix + F2): total certo e tempo abaixo de 1 min",
+      "ok": true,
+      "ms": 6448
+    },
+    {
+      "grupo": "U5. Vendas (PDV)",
+      "id": "U5.4",
+      "nome": "Depois da venda: aviso de estoque mínimo, carrinho limpo e saldo baixado",
+      "ok": true,
+      "ms": 49
+    },
+    {
+      "grupo": "U6. Relatório de vendas",
+      "id": "U6.1",
+      "nome": "Os cards da tela batem com o relatório da API (quantidade e valor)",
+      "ok": true,
+      "ms": 2105
+    },
+    {
+      "grupo": "U6. Relatório de vendas",
+      "id": "U6.2",
+      "nome": "Data inicial depois da final mostra a mensagem e não consulta",
+      "ok": true,
+      "ms": 921
+    },
+    {
+      "grupo": "U7. Perfil atendente e saída",
+      "id": "U7.1",
+      "nome": "Sair volta para o login e as telas internas exigem login de novo",
+      "ok": true,
+      "ms": 3057
+    },
+    {
+      "grupo": "U7. Perfil atendente e saída",
+      "id": "U7.2",
+      "nome": "Atendente vê só Produtos, Clientes e Vendas, sem botão \"Novo produto\"",
+      "ok": true,
+      "ms": 3865
+    },
+    {
+      "grupo": "U7. Perfil atendente e saída",
+      "id": "U7.3",
+      "nome": "Atendente digitando /estoque e /relatorios vê \"Seu perfil não tem acesso a esta tela\"",
+      "ok": true,
+      "ms": 4040
+    },
+    {
+      "grupo": "U7. Perfil atendente e saída",
+      "id": "U7.4",
+      "nome": "Atendente consegue registrar venda pelo PDV",
+      "ok": true,
+      "ms": 3898
+    },
+    {
+      "grupo": "U8. Celular (tela de 375 px)",
+      "id": "U8.1",
+      "nome": "No celular o menu abre pelo ☰ e o PDV fica utilizável",
+      "ok": true,
+      "ms": 4844
+    }
+  ]
+}
