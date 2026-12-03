@@ -1,5 +1,7 @@
 # Roteiro de testes do fluxo completo — SGPet (EAP 4.2)
 
+> **Automação:** 20 dos 21 cenários abaixo também são verificados automaticamente pelos scripts de [`e2e/`](../e2e/README.md); resultado em [relatorio-de-testes.md](relatorio-de-testes.md). O cenário 5.4 (venda em até 1 minuto feita por uma pessoa) continua manual.
+
 Roteiro de validação ponta a ponta das 6 funcionalidades (3.1 a 3.6), para os testes integrados da Semana Final e para o critério de qualidade "nenhum erro crítico na apresentação final" (M4 – 04/12/2026).
 
 ## Identificação da execução

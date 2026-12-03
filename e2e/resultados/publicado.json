@@ -1,0 +1,112 @@
+{
+  "api": "https://sgpet-api.onrender.com",
+  "site": "https://sgpet.vercel.app",
+  "executadoEm": "2026-12-03T22:26:20.064Z",
+  "resultados": [
+    {
+      "grupo": "P1. Disponibilidade",
+      "id": "P1.1",
+      "nome": "API responde /health (acorda o servidor se estiver dormindo)",
+      "ok": true,
+      "ms": 329
+    },
+    {
+      "grupo": "P1. Disponibilidade",
+      "id": "P1.2",
+      "nome": "Tempo de resposta com o servidor acordado: média de 10 chamadas abaixo de 1 s",
+      "ok": true,
+      "ms": 2569
+    },
+    {
+      "grupo": "P1. Disponibilidade",
+      "id": "P1.3",
+      "nome": "Site abre todas as 7 rotas, inclusive recarregando direto (sem 404)",
+      "ok": true,
+      "ms": 229
+    },
+    {
+      "grupo": "P1. Disponibilidade",
+      "id": "P1.4",
+      "nome": "O front-end publicado aponta para a API do Render",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "grupo": "P2. Login e permissões no ambiente real",
+      "id": "P2.1",
+      "nome": "Senha errada é recusada pelo Supabase Auth (401)",
+      "ok": true,
+      "ms": 713
+    },
+    {
+      "grupo": "P2. Login e permissões no ambiente real",
+      "id": "P2.2",
+      "nome": "Dados de login inválidos são recusados antes de consultar o Supabase (400)",
+      "ok": true,
+      "ms": 228
+    },
+    {
+      "grupo": "P2. Login e permissões no ambiente real",
+      "id": "P2.3",
+      "nome": "Refresh token inválido é recusado (401)",
+      "ok": true,
+      "ms": 258
+    },
+    {
+      "grupo": "P2. Login e permissões no ambiente real",
+      "id": "P2.4",
+      "nome": "As 12 rotas protegidas recusam acesso sem login (401) e não gravam nada",
+      "ok": true,
+      "ms": 2613
+    },
+    {
+      "grupo": "P2. Login e permissões no ambiente real",
+      "id": "P2.5",
+      "nome": "Token forjado (formato JWT falso) é recusado (401)",
+      "ok": true,
+      "ms": 424
+    },
+    {
+      "grupo": "P3. CORS e robustez",
+      "id": "P3.1",
+      "nome": "O site da Vercel é liberado no CORS",
+      "ok": true,
+      "ms": 225
+    },
+    {
+      "grupo": "P3. CORS e robustez",
+      "id": "P3.2",
+      "nome": "Um site qualquer NÃO é liberado no CORS",
+      "ok": true,
+      "ms": 203
+    },
+    {
+      "grupo": "P3. CORS e robustez",
+      "id": "P3.3",
+      "nome": "JSON malformado devolve 400 com mensagem clara",
+      "ok": true,
+      "ms": 219
+    },
+    {
+      "grupo": "P3. CORS e robustez",
+      "id": "P3.4",
+      "nome": "Rota inexistente devolve 404 em JSON",
+      "ok": true,
+      "ms": 665
+    },
+    {
+      "grupo": "P3. CORS e robustez",
+      "id": "P3.5",
+      "nome": "Respostas de erro não expõem detalhes internos (stack trace, SQL)",
+      "ok": true,
+      "ms": 265
+    },
+    {
+      "grupo": "P3. CORS e robustez",
+      "id": "P3.6",
+      "nome": "Banco do Supabase não aceita leitura direta pela API pública sem chave",
+      "ok": true,
+      "ms": 847
+    }
+  ]
+}
