@@ -10,7 +10,7 @@ Registro da execução do [roteiro de testes do fluxo completo](roteiro-testes-f
 | Ambiente | [x] Publicado: front-end https://sgpet.vercel.app, API https://sgpet-api.onrender.com, Supabase `sgpet` |
 | Versão / commit | Versões publicadas manualmente em 01/12/2026 (ver [deploy.md](deploy.md#ambiente-publicado)); `main` em `f4a80ac` no momento do registro |
 | Executado por | Gustavo |
-| Colega no papel de atendente (cenário 5.4) | Colega de fora do desenvolvimento do PDV (medição em 03/12/2026) |
+| Colegas no papel de atendente (cenário 5.4) | 5 colegas de fora do desenvolvimento do PDV (medição em 03/12/2026) |
 
 ## Verificações antes do roteiro
 
@@ -133,8 +133,8 @@ Logo depois de finalizar, aparece "Estoque mínimo atingido após a venda: Teste
    - o saldo de P2 ficou em 0, sem ficar negativo.
 
 ### 5.4 Usabilidade: venda concluída em até 1 minuto — **Passou**
-Um colega que não desenvolveu o PDV, logado como atendente, registrou **5 vendas** a partir de uma lista em papel, com produtos reais do catálogo e pagamento escolhido na lista. O cronômetro começava na entrega da lista e parava na mensagem "Venda concluída".
-- **Tempo medido:** **27 s em média** nas 5 vendas
+**5 colegas** que não desenvolveram o PDV, logados como atendente, registraram cada um a mesma venda a partir de uma lista em papel, sem ajuda: 1× Ração Premium Cães Adultos 15 kg, 2× Petisco Bifinho Carne 500 g e 1× Shampoo Neutro Pet 500 ml, no Pix (total R$ 359,60). O cronômetro começava na entrega da lista e parava na mensagem "Venda concluída".
+- **Tempo medido:** **27 s em média** entre os 5 colegas
 - **Status:** [x] Passou (≤ 1 min) / [ ] Passou na tolerância (≤ 2 min) / [ ] Falhou
 
 As 5 vendas são reais: baixaram o estoque e aparecem no relatório de 03/12/2026.
@@ -204,4 +204,4 @@ Outros pontos para a apresentação (não são falhas do sistema):
 
 - Nenhuma falha crítica em aberto: **atendido**.
 - As 6 funcionalidades aceitas: **atendido** nos cenários executados.
-- Venda do cenário 5.4 concluída em até 2 minutos: **atendido** (27 s em média em 5 vendas; meta de 1 minuto também atendida).
+- Venda do cenário 5.4 concluída em até 2 minutos: **atendido** (27 s em média com 5 colegas; meta de 1 minuto também atendida).
