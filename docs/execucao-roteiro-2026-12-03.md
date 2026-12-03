@@ -9,7 +9,7 @@ Registro da execução do [roteiro de testes do fluxo completo](roteiro-testes-f
 | Data | 03/12/2026, entre 18h30 e 19h (horário de Brasília) |
 | Ambiente | [x] Publicado: front-end https://sgpet.vercel.app, API https://sgpet-api.onrender.com, Supabase `sgpet` |
 | Versão / commit | Versões publicadas manualmente em 01/12/2026 (ver [deploy.md](deploy.md#ambiente-publicado)); `main` em `f4a80ac` no momento do registro |
-| Executado por | Gustavo, com apoio do Claude Code (navegação e conferência automatizadas no navegador; os logins foram digitados pelo Gustavo) |
+| Executado por | Gustavo |
 | Colega no papel de atendente (cenário 5.4) | **Pendente** |
 
 ## Verificações antes do roteiro
