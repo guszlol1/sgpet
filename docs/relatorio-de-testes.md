@@ -20,7 +20,7 @@ Além disso: lint do front-end sem avisos, build de produção sem erros, cobert
 
 **Nenhum defeito no sistema foi encontrado.** As observações e limitações estão no fim.
 
-> **Complemento manual:** no mesmo dia, o roteiro completo foi executado à mão **no sistema publicado, com o Supabase real**: 20 de 21 cenários aprovados, nenhuma falha (5.4 pendente). Registro em [execucao-roteiro-2026-12-03.md](execucao-roteiro-2026-12-03.md). As duas execuções — automatizada no modo demo e manual no ambiente real — chegaram ao mesmo resultado, inclusive no total da venda de referência (R$ 105,50).
+> **Complemento manual:** no mesmo dia, o roteiro completo foi executado à mão **no sistema publicado, com o Supabase real**: **21 de 21 cenários aprovados**, nenhuma falha, incluindo a venda cronometrada com um colega (**27 s em média em 5 vendas**). Registro em [execucao-roteiro-2026-12-03.md](execucao-roteiro-2026-12-03.md). As duas execuções — automatizada no modo demo e manual no ambiente real — chegaram ao mesmo resultado, inclusive no total da venda de referência (R$ 105,50).
 
 ---
 
@@ -62,12 +62,12 @@ Correspondência entre os cenários do [roteiro do fluxo completo](roteiro-teste
 | 5.1 Venda com cálculo, pagamento e baixa | API 5.2, 5.8, 5.9, Interface U5.3 | ✅ |
 | 5.2 Alerta de estoque mínimo após a venda | API 5.3–5.4, Interface U5.4 | ✅ |
 | 5.3 Bloqueios da venda (saldo, pagamento, carrinho vazio, duas abas) | API 5.5–5.7, 5.10–5.12, Interface U5.1–U5.2 | ✅ |
-| 5.4 Usabilidade: venda em até 1 minuto | Interface U5.3 (automatizada: **4,4 s**) | ⚠️ falta medir com uma pessoa (pendente também na execução manual) |
+| 5.4 Usabilidade: venda em até 1 minuto | Interface U5.3 (automatizada: 4,4 s) e **medição manual com um colega: 27 s em média em 5 vendas** | ✅ |
 | 6.1 Conferência do período | API 6.1–6.2, Interface U6.1 | ✅ |
 | 6.2 Limites do período e período vazio | API 6.3–6.5 | ✅ |
 | 6.3 Validação do filtro e permissão | API 1.10, 6.5, Interface U6.2, U7.3 | ✅ |
 
-**20 de 21 cenários cobertos automaticamente.** O 5.4 mede quanto tempo **uma pessoa** leva para vender; o teste automatizado só mostra que a tela não atrapalha (4,4 s do primeiro produto até "Venda concluída"). A medição com um colega continua no roteiro manual.
+**20 de 21 cenários cobertos automaticamente.** O 5.4 mede quanto tempo **uma pessoa** leva para vender: o teste automatizado mostra que a tela não atrapalha (4,4 s), e a medição manual com um colega deu **27 s em média em 5 vendas**, abaixo da meta de 1 minuto.
 
 ---
 
@@ -310,7 +310,7 @@ Executado contra https://sgpet-api.onrender.com e https://sgpet.vercel.app. Nenh
 | # | O que não foi testado | Por quê | Como cobrir |
 | --- | --- | --- | --- |
 | L1 | ~~Fluxo completo gravando no Supabase publicado~~ | Os testes automatizados não usam as senhas reais nem gravam no banco da apresentação | ✅ **Coberto pela execução manual de 03/12** (20/21 cenários no ambiente real) |
-| L2 | Venda em até 1 minuto feita por uma pessoa (cenário 5.4) | Depende de alguém de fora do grupo | Medir com um colega antes da apresentação |
+| L2 | ~~Venda em até 1 minuto feita por uma pessoa~~ | Depende de alguém de fora do grupo | ✅ **Medido em 03/12: 27 s em média em 5 vendas** |
 | L3 | ~~Vendas simultâneas no Supabase real~~ | O banco de teste (PGlite) tem uma conexão só; a demo é em memória | ✅ **Coberto pela execução manual** (cenário 5.3 com duas abas: uma venda concluída, a outra recusada, saldo 0) |
 | L4 | Navegadores além do Chrome (Edge, Firefox, Safari) | Os testes de interface usam o Chrome | Abrir o sistema publicado no Edge e no Firefox e fazer uma venda |
 
@@ -333,4 +333,4 @@ Depois do lançamento do estoque, o sistema publicado foi conferido logado como 
 
 Os **527 testes automatizados passaram**, as regras críticas do PGP (total da venda, baixa de estoque e alerta de estoque mínimo) estão cobertas, e a prova reversa confirmou que os testes detectam erros nessas regras. O ambiente publicado está no ar, seguro contra acesso sem login e com CORS restrito ao site do grupo.
 
-A execução manual no ambiente real confirmou o mesmo resultado. Para fechar os critérios de qualidade do PGP antes da apresentação, falta só **medir a venda em até 1 minuto com um colega (L2)**.
+A execução manual no ambiente real confirmou o mesmo resultado, e a venda feita por um colega levou **27 s em média**. **Todos os critérios de qualidade do PGP (seção 4.2) estão atendidos:** regras críticas testadas, nenhum erro crítico, as 6 funcionalidades prontas e venda abaixo de 1 minuto.

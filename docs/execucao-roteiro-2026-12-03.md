@@ -10,7 +10,7 @@ Registro da execução do [roteiro de testes do fluxo completo](roteiro-testes-f
 | Ambiente | [x] Publicado: front-end https://sgpet.vercel.app, API https://sgpet-api.onrender.com, Supabase `sgpet` |
 | Versão / commit | Versões publicadas manualmente em 01/12/2026 (ver [deploy.md](deploy.md#ambiente-publicado)); `main` em `f4a80ac` no momento do registro |
 | Executado por | Gustavo |
-| Colega no papel de atendente (cenário 5.4) | **Pendente** |
+| Colega no papel de atendente (cenário 5.4) | Colega de fora do desenvolvimento do PDV (medição em 03/12/2026) |
 
 ## Verificações antes do roteiro
 
@@ -132,10 +132,12 @@ Logo depois de finalizar, aparece "Estoque mínimo atingido após a venda: Teste
    - a segunda foi recusada com "Estoque insuficiente para concluir a venda. Nenhum item foi baixado. Estoque insuficiente para Teste P2 Areia: saldo disponível 0.";
    - o saldo de P2 ficou em 0, sem ficar negativo.
 
-### 5.4 Usabilidade: venda concluída em até 1 minuto — **Pendente**
-Precisa de um colega que não desenvolveu o PDV, com cronômetro. P1 (7 em estoque) e P3 (47 em estoque) estão disponíveis para o teste.
-- **Tempo medido:** ______ s
-- **Status:** [ ] Passou (≤ 1 min) / [ ] Passou na tolerância (≤ 2 min) / [ ] Falhou
+### 5.4 Usabilidade: venda concluída em até 1 minuto — **Passou**
+Um colega que não desenvolveu o PDV, logado como atendente, registrou **5 vendas** a partir de uma lista em papel, com produtos reais do catálogo e pagamento escolhido na lista. O cronômetro começava na entrega da lista e parava na mensagem "Venda concluída".
+- **Tempo medido:** **27 s em média** nas 5 vendas
+- **Status:** [x] Passou (≤ 1 min) / [ ] Passou na tolerância (≤ 2 min) / [ ] Falhou
+
+As 5 vendas são reais: baixaram o estoque e aparecem no relatório de 03/12/2026.
 
 ---
 
@@ -174,9 +176,9 @@ Gerente → Relatórios → 03/12/2026 a 03/12/2026:
 | 2. Produtos | 4 | 4 | 0 | 0 |
 | 3. Estoque | 3 | 3 | 0 | 0 |
 | 4. Clientes e pets | 3 | 3 | 0 | 0 |
-| 5. PDV | 4 | 3 | 0 | 1 (5.4) |
+| 5. PDV | 4 | 4 | 0 | 0 |
 | 6. Relatório | 3 | 3 | 0 | 0 |
-| **Total** | **21** | **20** | **0** | **1** |
+| **Total** | **21** | **21** | **0** | **0** |
 
 ## Falhas e observações
 
@@ -202,4 +204,4 @@ Outros pontos para a apresentação (não são falhas do sistema):
 
 - Nenhuma falha crítica em aberto: **atendido**.
 - As 6 funcionalidades aceitas: **atendido** nos cenários executados.
-- Venda do cenário 5.4 concluída em até 2 minutos: **pendente** (depende do teste com o colega).
+- Venda do cenário 5.4 concluída em até 2 minutos: **atendido** (27 s em média em 5 vendas; meta de 1 minuto também atendida).
