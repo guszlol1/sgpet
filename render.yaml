@@ -14,6 +14,9 @@ services:
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /health
+    # Só tem efeito com o repositório conectado ao Render. O serviço atual foi
+    # criado pela URL pública do repositório, então o deploy é manual
+    # (docs/deploy.md, seção "Ambiente publicado").
     autoDeploy: true
     envVars:
       - key: NODE_VERSION
