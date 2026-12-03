@@ -2,6 +2,8 @@
 
 Roteiro de validação ponta a ponta das 6 funcionalidades (3.1 a 3.6), para os testes integrados da Semana Final e para o critério de qualidade "nenhum erro crítico na apresentação final" (M4 – 04/12/2026).
 
+Execuções registradas: [03/12/2026 no ambiente publicado](execucao-roteiro-2026-12-03.md) (20 de 21 aprovados; 5.4 pendente).
+
 ## Identificação da execução
 
 | Campo | Preenchimento |
