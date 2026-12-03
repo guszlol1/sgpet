@@ -18,7 +18,9 @@ Este relatório registra os testes do sistema antes da apresentação final (mar
 
 Além disso: lint do front-end sem avisos, build de produção sem erros, cobertura de código do back-end de **96,8%** das linhas, e a **prova reversa** (abaixo) confirmou que os testes de ponta a ponta detectam erros nas regras críticas.
 
-**Nenhum defeito no sistema foi encontrado.** Há três observações de baixa prioridade e quatro limitações, listadas no fim.
+**Nenhum defeito no sistema foi encontrado.** As observações e limitações estão no fim.
+
+> **Complemento manual:** no mesmo dia, o roteiro completo foi executado à mão **no sistema publicado, com o Supabase real**: 20 de 21 cenários aprovados, nenhuma falha (5.4 pendente). Registro em [execucao-roteiro-2026-12-03.md](execucao-roteiro-2026-12-03.md). As duas execuções — automatizada no modo demo e manual no ambiente real — chegaram ao mesmo resultado, inclusive no total da venda de referência (R$ 105,50).
 
 ---
 
@@ -60,7 +62,7 @@ Correspondência entre os cenários do [roteiro do fluxo completo](roteiro-teste
 | 5.1 Venda com cálculo, pagamento e baixa | API 5.2, 5.8, 5.9, Interface U5.3 | ✅ |
 | 5.2 Alerta de estoque mínimo após a venda | API 5.3–5.4, Interface U5.4 | ✅ |
 | 5.3 Bloqueios da venda (saldo, pagamento, carrinho vazio, duas abas) | API 5.5–5.7, 5.10–5.12, Interface U5.1–U5.2 | ✅ |
-| 5.4 Usabilidade: venda em até 1 minuto | Interface U5.3 (automatizada: **4,4 s**) | ⚠️ falta medir com uma pessoa |
+| 5.4 Usabilidade: venda em até 1 minuto | Interface U5.3 (automatizada: **4,4 s**) | ⚠️ falta medir com uma pessoa (pendente também na execução manual) |
 | 6.1 Conferência do período | API 6.1–6.2, Interface U6.1 | ✅ |
 | 6.2 Limites do período e período vazio | API 6.3–6.5 | ✅ |
 | 6.3 Validação do filtro e permissão | API 1.10, 6.5, Interface U6.2, U7.3 | ✅ |
@@ -299,14 +301,17 @@ Executado contra https://sgpet-api.onrender.com e https://sgpet.vercel.app. Nenh
 | O1 | No celular, a tabela do carrinho do PDV rola para o lado dentro do quadro (a página em si não rola) | Baixa | O caixa é usado no computador; ajustar só se houver tempo |
 | O2 | O primeiro acesso do dia pode levar até ~1 minuto (servidor gratuito do Render dormindo) | Baixa | Abrir `/health` 5 minutos antes da apresentação (já no guia de deploy) |
 | O3 | A chave secreta do Supabase e a senha do gerente de teste circularam fora do sistema durante a configuração | Média | Trocar as duas depois da apresentação e atualizar no Render (já registrado no PR #7) |
+| O4 | Os produtos reais do seed estão com **saldo 0** no ambiente publicado (aparecem como "Estoque baixo") | **Alta para a apresentação** | Lançar entradas neles antes de apresentar (observado na execução manual) |
+| O5 | Em Clientes e pets, o cliente aberto volta a ficar recolhido depois de cada cadastro salvo | Baixa | Observado na execução manual; ajuste de usabilidade, se houver tempo |
+| O6 | Na aba em que uma venda foi recusada por falta de saldo, o carrinho continua mostrando o saldo antigo até recarregar | Baixa | Observado na execução manual; a venda é recusada corretamente e nada é baixado |
 
 ### Limitações dos testes
 
 | # | O que não foi testado | Por quê | Como cobrir |
 | --- | --- | --- | --- |
-| L1 | Fluxo completo gravando no Supabase publicado (login real, venda real) | Exigiria as senhas reais e deixaria dados de teste no banco | Rodar `e2e/api.mjs` contra o ambiente publicado com as credenciais (ver `e2e/README.md`) ou o roteiro manual |
+| L1 | ~~Fluxo completo gravando no Supabase publicado~~ | Os testes automatizados não usam as senhas reais nem gravam no banco da apresentação | ✅ **Coberto pela execução manual de 03/12** (20/21 cenários no ambiente real) |
 | L2 | Venda em até 1 minuto feita por uma pessoa (cenário 5.4) | Depende de alguém de fora do grupo | Medir com um colega antes da apresentação |
-| L3 | Vendas simultâneas no Supabase real | O banco de teste (PGlite) tem uma conexão só; a demo é em memória | A proteção é a trava `for update` da função `registrar_venda`; testar com duas abas no roteiro (cenário 5.3) |
+| L3 | ~~Vendas simultâneas no Supabase real~~ | O banco de teste (PGlite) tem uma conexão só; a demo é em memória | ✅ **Coberto pela execução manual** (cenário 5.3 com duas abas: uma venda concluída, a outra recusada, saldo 0) |
 | L4 | Navegadores além do Chrome (Edge, Firefox, Safari) | Os testes de interface usam o Chrome | Abrir o sistema publicado no Edge e no Firefox e fazer uma venda |
 
 ---
@@ -315,4 +320,4 @@ Executado contra https://sgpet-api.onrender.com e https://sgpet.vercel.app. Nenh
 
 Os **527 testes automatizados passaram**, as regras críticas do PGP (total da venda, baixa de estoque e alerta de estoque mínimo) estão cobertas, e a prova reversa confirmou que os testes detectam erros nessas regras. O ambiente publicado está no ar, seguro contra acesso sem login e com CORS restrito ao site do grupo.
 
-Para fechar os critérios de qualidade do PGP antes da apresentação, faltam só os itens manuais: **medir a venda em até 1 minuto com um colega (L2)** e **fazer uma venda real no sistema publicado (L1)**.
+A execução manual no ambiente real confirmou o mesmo resultado. Para fechar os critérios de qualidade do PGP antes da apresentação, faltam: **medir a venda em até 1 minuto com um colega (L2)** e **lançar entradas de estoque nos produtos reais (O4)**.

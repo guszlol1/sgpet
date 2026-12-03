@@ -85,6 +85,7 @@ Registro de vendas (PDV) com baixa automática de estoque e relatório de vendas
 
 - [Publicação no Render e na Vercel](docs/deploy.md) (`render.yaml` na raiz).
 - [Manual de uso](docs/manual-de-uso.md) para gerente e atendente.
+- [Execução do roteiro de testes no ambiente publicado (03/12/2026)](docs/execucao-roteiro-2026-12-03.md): 20 de 21 cenários aprovados, nenhuma falha; falta o cenário 5.4 (venda cronometrada com um colega).
 - [Relatório de testes](docs/relatorio-de-testes.md): 527 testes automatizados aprovados, incluindo ponta a ponta pela API, pela interface e no ambiente publicado ([scripts em `e2e/`](e2e/README.md)).
 - Plano B da apresentação: `npm run demo` no back-end sobe a API com dados em memória, sem Supabase (logins `gerente@sgpet.test` / `atendente@sgpet.test`, qualquer senha).
 

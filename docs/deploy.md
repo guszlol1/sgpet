@@ -94,7 +94,7 @@ Se tudo passar, siga para o [roteiro do fluxo completo](roteiro-testes-fluxo-com
 
 ## No dia da apresentação
 
-- **Não faça merge na `main` no dia da apresentação.** O `render.yaml` publica automaticamente cada merge, e o Render reinicia a API durante o novo deploy. Congele a versão antes (ex.: tag `v1.0`).
+- **Não publique nada no dia da apresentação.** No ambiente atual os deploys são manuais (ver [Ambiente publicado](#ambiente-publicado)): um merge na `main` não muda o que está no ar, mas um **Manual Deploy** no Render reinicia a API e um `vercel deploy --prod` troca o front-end. Congele a versão antes (ex.: tag `v1.0`). O `autoDeploy: true` do `render.yaml` só vale se o serviço for recriado com o repositório conectado ao Render; nesse caso, cada merge na `main` passaria a publicar e reiniciar a API sozinho.
 - O plano free do Render **dorme após 15 minutos sem uso** e leva cerca de 1 minuto para acordar. Abra `https://<sua-api>.onrender.com/health` **uns 5 minutos antes** de apresentar e deixe uma aba do sistema aberta.
 - **Plano B** (Render, Vercel ou Supabase fora do ar): rode tudo no notebook com os dados em memória, sem depender de internet para a API:
 
